@@ -1,6 +1,6 @@
 # Compatibility report — `payload-react-router`
 
-Payload `4.0.0-canary.39` · React Router `8.4.0` (RSC Framework Mode) · `@vitejs/plugin-rsc` `0.5.35`
+Payload `4.0.0-canary.39` · React Router `8.5.1` (RSC Framework Mode) · `@vitejs/plugin-rsc` `0.5.35`
 · React `19.3.0` · Node `24` · SQLite. Measured on 2026-10-08, updated on 2026-10-09 (adapter `0.1.1`).
 
 ## What was run, and what was not
