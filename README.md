@@ -12,7 +12,7 @@ view and layout adapters, server functions); `@payloadcms/ui` is used unmodified
 | Tested with | Version |
 | --- | --- |
 | `payload`, `@payloadcms/*` | `4.0.0-canary.39` |
-| `react-router`, `@react-router/dev`, `@react-router/serve` | `8.4.0` |
+| `react-router`, `@react-router/dev`, `@react-router/serve` | `8.5.1` |
 | `@vitejs/plugin-rsc` | `0.5.35` (0.5.26 fails the build; 0.5.36 trips a React Router build invariant) |
 | `react`, `react-dom`, `react-server-dom-webpack` | `19.3.0` |
 | Vite | `8.x` |
@@ -38,20 +38,8 @@ E2E_MODE=dev pnpm test:e2e                    # bench on vite dev
 pnpm add payload @payloadcms/ui @payloadcms/translations @payloadcms/graphql graphql \
   @payloadcms/db-sqlite @payloadcms/richtext-lexical payload-react-router \
   react@19.3.0 react-dom@19.3.0 react-server-dom-webpack@19.3.0 \
-  react-router@8.4.0 @react-router/serve@8.4.0
-pnpm add -D @react-router/dev@8.4.0 @vitejs/plugin-rsc@0.5.35 vite sass-embedded
-```
-
-**Patch `react-router` 8.4.0.** In RSC mode, a client that aborts a document request can stop
-the Node process (`TypeError: Invalid state: Unable to enqueue`,
-[remix-run/react-router#15611](https://github.com/remix-run/react-router/issues/15611)). Until a
-release contains [the fix](https://github.com/remix-run/react-router/pull/15612), copy
-[`patches/react-router@8.4.0.patch`](patches/react-router@8.4.0.patch) into your app and add it to
-`pnpm-workspace.yaml`:
-
-```yaml
-patchedDependencies:
-  react-router@8.4.0: patches/react-router@8.4.0.patch
+  react-router@8.5.1 @react-router/serve@8.5.1
+pnpm add -D @react-router/dev@8.5.1 @vitejs/plugin-rsc@0.5.35 vite sass-embedded
 ```
 
 ### 2. Switch the app to RSC Framework Mode
@@ -275,8 +263,8 @@ A plain "SSR + loaders" React Router app cannot host the admin without changing
 ## Known limitations
 
 - React Router RSC mode is `unstable_`; pin versions and re-run the bench on upgrades.
-- `react-router` 8.4.0 needs a patch, or an aborted request can stop the server: see
-  [Dependencies](#1-dependencies).
+- Use `react-router` 8.5.1 or later. Before 8.5.1, an aborted request can stop the server
+  ([remix-run/react-router#15611](https://github.com/remix-run/react-router/issues/15611)).
 - Mounting the admin at `/` (Payload's `admin-root` setup) is untested; TanStack skips it too.
 - The Payload CLI does not detect React Router: use `importMapFile` and `PAYLOAD_CONFIG_PATH`.
 - Each admin page is rendered to completion on the server before streaming starts (needed
